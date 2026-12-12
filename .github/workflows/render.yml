@@ -1,0 +1,24 @@
+name: Exportar Video MP4
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm install playwright
+          npx playwright install --with-deps chromium
+      - name: Grabar fotogramas y compilar MP4
+        run: node render.mjs
+      - name: Guardar video MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-1080x1920
+          path: video_final.mp4
